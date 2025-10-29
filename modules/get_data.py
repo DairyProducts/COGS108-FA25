@@ -44,13 +44,26 @@ def get_raw(file_list, destination_directory):
             print(f"An unexpected error occurred for {filename}: {e}")
 
 def get_csv():
+    filepath = "data/00-raw"
     """
     Runs get_raw with our dataset and extracts the downloaded zip file to get the CSV.
     """
+    if os.path.exists(filepath + "/adult24.csv"):
+        print("CSV file already exists! Delete it to re-download.")
+        return
     get_raw([{"url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2024/adult24csv.zip", 
-             "filename": "adult24csv.zip"}], "data/00-raw")
+             "filename": "adult24csv.zip"}], filepath)
     with zipfile.ZipFile("data/00-raw/adult24csv.zip", 'r') as zip_ref:
-        zip_ref.extractall("data/00-raw")
+        print("Extracting zip file...")
+        zip_ref.extractall(filepath)
+        zip_ref.close()
+        extensions_to_keep = ('.csv', '.gitignore', '.gitkeep')
+        delete = input("Extraction complete. Delete unnecessary files? (y/n): ")
+        if delete.lower() == 'y':
+            for item in os.listdir(filepath):
+                if not item.endswith(extensions_to_keep):
+                    os.remove(os.path.join(filepath, item))
+            print("Unnecessary files deleted.")
         print("Extraction of zip file complete")
 
 if __name__ == "__main__":
