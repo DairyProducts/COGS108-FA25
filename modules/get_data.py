@@ -1,6 +1,7 @@
 import os
 import requests
 from tqdm import tqdm
+import zipfile
 
 def get_raw(file_list, destination_directory):
     """
@@ -41,3 +42,16 @@ def get_raw(file_list, destination_directory):
             print(f"Error downloading {filename}: {e}")
         except Exception as e:
             print(f"An unexpected error occurred for {filename}: {e}")
+
+def get_csv():
+    """
+    Runs get_raw with our dataset and extracts the downloaded zip file to get the CSV.
+    """
+    get_raw([{"url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2024/adult24csv.zip", 
+             "filename": "adult24csv.zip"}], "data/00-raw")
+    with zipfile.ZipFile("data/00-raw/adult24csv.zip", 'r') as zip_ref:
+        zip_ref.extractall("data/00-raw")
+        print("Extraction of zip file complete")
+
+if __name__ == "__main__":
+    get_csv()
