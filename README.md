@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> At the end of the COGS 108 course, our group elected to make our final project publicly available (see [03-FinalProject.ipynb](https://github.com/DairyProducts/COGS108-FA25/blob/master/03-FinalProject.ipynb)). This is a publicly-viewable fork of our original graded final project repository with no changes made other than this README banner. The Jupyter notebooks, code modules, and other files are identical to those in the graded project. As of writing, the original final project repository is marked private under the COGS108 organization. If [this link](https://github.com/COGS108/Group063_FA25) takes you to a 404, then the original repository has not been made public. The [final project instructions](https://github.com/DairyProducts/COGS108-FA25/blob/154f7fa8d2db067c9c588aa0e9d9e18499468b10/README.md) encourage forking or mirroring project repositories after the end of the course.
+
 # Relationship Between Lifestyle Factors and Sleep Quality: An Analysis of NHIS Data
 
 This is the group repo Group 63 for the COGS 108 Fall 2025 final project.
